@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mahjar al-Funūn">
+  <!--
+    Mahjar al-Funūn favicon.
+
+    Design lineage: the project forks Riḥlat al-Kalimāt; the visual
+    palette deliberately remains in the same parchment + gold + lazaward
+    + sepia-ink family, so a viewer who has visited both sites recognises
+    the kinship at a glance. The CENTRAL MOTIF, however, is adapted from
+    Riḥlat's atlas-pin geometry to a Mahjar-specific figure:
+
+      • A tent-canopy *arc* across the upper half — a schematic
+        reference to the Western Hajj Terminal's tensile fabric roof,
+        the host venue of the 2025 Biennale.
+      • Below the arc, a small lazaward dot (the pavilion's footprint
+        seen in plan-view), and a gold scroll-curl evoking the
+        saz-leaf vocabulary that runs through Ottoman ceramic and
+        calligraphy alike.
+      • Four corner ✦ stars retained from the Riḥlat favicon
+        (manuscript convention; same SVG primitives).
+
+    Palette (hard-coded; CSS variables are not available in favicons):
+      parchment:  #f4ecd8   (background)
+      gold:       #c9941b   (saz-curl, accent)
+      lazaward:   #1f4e7a   (canopy arc, pavilion dot)
+      sepia-ink:  #5a4a36   (frame, corner stars)
+
+    Sizing: legible at 16×16 (no fine detail under ~1 px stroke).
+  -->
+
+  <!-- Parchment background, rounded square -->
+  <rect width="64" height="64" rx="8" ry="8" fill="#f4ecd8" />
+
+  <!-- Inner manuscript frame, 2 px inset, low opacity -->
+  <rect
+    x="3.5" y="3.5"
+    width="57" height="57"
+    rx="6" ry="6"
+    fill="none"
+    stroke="#5a4a36"
+    stroke-width="0.7"
+    opacity="0.35"
+  />
+
+  <!-- Four corner ✦ stars (retained from Riḥlat for visual kinship) -->
+  <g fill="#5a4a36" opacity="0.45" font-family="serif" font-size="6" text-anchor="middle">
+    <text x="9" y="11">✦</text>
+    <text x="55" y="11">✦</text>
+    <text x="9" y="59">✦</text>
+    <text x="55" y="59">✦</text>
+  </g>
+
+  <!--
+    Central motif: tent-canopy arc + pavilion dot + saz-curl.
+
+    The arc is a single quadratic Bézier — apex high in the canvas,
+    feet narrow against the inner frame, mirroring the silhouette of
+    a single canopy cone of the Hajj Terminal. Stroke is lazaward,
+    consistent with Riḥlat's halo accent.
+  -->
+  <path
+    d="M 14 36 Q 32 12 50 36"
+    fill="none"
+    stroke="#1f4e7a"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Pavilion footprint: small lazaward dot beneath the apex -->
+  <circle cx="32" cy="36" r="2.4" fill="#1f4e7a" />
+
+  <!--
+    Saz-leaf curl in gold — a single open spiral evoking the
+    Ottoman saz-leaf and, more broadly, the calligraphic gesture.
+    Drawn as a quadratic Bézier with an open endpoint; stroke
+    weight slightly heavier than the canopy arc so the gold reads
+    clearly at 32×32.
+  -->
+  <path
+    d="M 24 50 Q 32 42 40 50 Q 44 53 41 48"
+    fill="none"
+    stroke="#c9941b"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

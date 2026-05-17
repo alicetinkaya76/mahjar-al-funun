@@ -1,0 +1,290 @@
+/* =========================================================================
+   HomePage · landing-page layout
+   -------------------------------------------------------------------------
+   Three vertical sections: HERO · ATLAS · DIRECTORY. The atlas is full-
+   width on desktop within the 64rem reading column; the directory is a
+   three-band grouped grid below.
+   ========================================================================= */
+
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-16);
+  color: var(--fg);
+}
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+.hero {
+  margin-bottom: var(--space-12);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  margin: 0 0 var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-6);
+  font-weight: 400;
+}
+
+.brandEn {
+  font-family: var(--display);
+  font-size: var(--fs-4xl);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.brandAr {
+  font-family: var(--arabic);
+  font-size: var(--fs-3xl);
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .brandEn {
+  font-size: var(--fs-3xl);
+  color: var(--fg-muted);
+}
+[lang='ar'] .brandAr {
+  font-size: var(--fs-4xl);
+  color: var(--fg);
+}
+
+.tagline {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  color: var(--fg-muted);
+  max-width: 44rem;
+}
+
+[lang='ar'] .tagline {
+  font-family: var(--arabic);
+  font-size: var(--fs-lg);
+  line-height: 2;
+}
+
+/* ── SECTION HEAD (shared by Atlas + Directory headers) ───────── */
+.sectionHead {
+  margin: 0 0 var(--space-6);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+  letter-spacing: 0.02em;
+  color: var(--fg);
+}
+
+[lang='ar'] .sectionTitle {
+  font-family: var(--arabic);
+  font-size: var(--fs-2xl);
+  letter-spacing: 0;
+}
+
+.sectionSubtitle {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--fg-muted);
+  max-width: 38rem;
+}
+
+[lang='ar'] .sectionSubtitle {
+  font-family: var(--arabic);
+  font-style: normal;
+  font-size: var(--fs-md);
+  line-height: 1.85;
+}
+
+/* ── ATLAS SECTION ────────────────────────────────────────────── */
+.atlasSection {
+  margin-bottom: var(--space-16);
+}
+
+/* ── DIRECTORY SECTION ────────────────────────────────────────── */
+.directorySection {
+  margin-bottom: var(--space-8);
+}
+
+/* ── DIRECTORY GROUP (per entity-type band) ───────────────────── */
+.group {
+  margin-top: var(--space-10);
+}
+
+.group:first-of-type {
+  margin-top: var(--space-8);
+}
+
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.groupHeading {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  color: var(--fg);
+  letter-spacing: 0.02em;
+}
+
+[lang='ar'] .groupHeading {
+  font-family: var(--arabic);
+  font-size: var(--fs-2xl);
+  letter-spacing: 0;
+}
+
+.groupSeeAll {
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+}
+
+[lang='ar'] .groupSeeAll {
+  font-family: var(--arabic-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+.groupSeeAll:hover,
+.groupSeeAll:focus-visible {
+  color: var(--accent);
+}
+
+.groupGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-3);
+}
+
+.entryCell {
+  /* tile container */
+}
+
+.entryLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.entryLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.entry {
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  height: 100%;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.entryLink:hover .entry,
+.entryLink:focus-visible .entry {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--bg-deep) 70%, var(--bg-edge));
+}
+
+.entryTitle {
+  margin: 0 0 var(--space-1);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  color: var(--fg);
+}
+
+[lang='ar'] .entryTitle {
+  font-family: var(--arabic);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+.entryTitleAlt {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--fg-faint);
+  line-height: 1.35;
+}
+
+.entryTitleAlt[lang='en'] {
+  font-family: var(--serif);
+  font-style: italic;
+}
+.entryTitleAlt[lang='ar'] {
+  font-family: var(--arabic);
+  font-style: normal;
+  font-size: var(--fs-md);
+}
+
+.entryDetail {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .entryDetail {
+  font-family: var(--arabic);
+  font-size: var(--fs-base);
+  line-height: 1.75;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .page {
+    padding: var(--space-8) var(--space-4) var(--space-12);
+  }
+  .brandEn {
+    font-size: var(--fs-3xl);
+  }
+  .brandAr {
+    font-size: var(--fs-2xl);
+  }
+  [lang='ar'] .brandEn {
+    font-size: var(--fs-2xl);
+  }
+  [lang='ar'] .brandAr {
+    font-size: var(--fs-3xl);
+  }
+  .sectionTitle {
+    font-size: var(--fs-xl);
+  }
+  .groupGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .groupHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+}

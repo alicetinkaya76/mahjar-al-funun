@@ -1,0 +1,205 @@
+{
+  "nav": {
+    "brand": "Mahjar al-Funūn",
+    "brandArabic": "مَهجَرُ الفُنون",
+    "home": "Home",
+    "toggleTheme": "Toggle theme",
+    "toggleThemeToLight": "Switch to light theme",
+    "toggleThemeToDark": "Switch to dark theme",
+    "languageSwitch": {
+      "label": "Language",
+      "en": "EN",
+      "ar": "العربية"
+    }
+  },
+  "entities": {
+    "object": "Object",
+    "artist": "Artist",
+    "section": "Section",
+    "venue": "Venue",
+    "flow": "Flow",
+    "objectPlural": "Objects",
+    "artistPlural": "Artists",
+    "sectionPlural": "Sections",
+    "venuePlural": "Venues",
+    "flowPlural": "Flows"
+  },
+  "sections": {
+    "sources": "Sources",
+    "provenance": "Provenance — five strata",
+    "objectsDisplayed": "Objects on display",
+    "worksDisplayed": "Works on display",
+    "biennialSection": "Biennale section",
+    "currentLocation": "Current location",
+    "originVenue": "Place of making",
+    "relatedObjects": "Related objects",
+    "circle": "Workshop & circle",
+    "artistsInSection": "Artists in this section",
+    "venueAnchors": "Venues",
+    "curator": "Curator",
+    "curatorialStatement": "Curatorial statement",
+    "narrative": "Narrative",
+    "medium": "Medium",
+    "dating": "Dating",
+    "dimensions": "Dimensions",
+    "attribution": "Attribution"
+  },
+  "stratigraphy": {
+    "modeProportionalInactive": "Switch to year-proportional spacing (show real distances)",
+    "modeProportionalActive": "Switch back to equal spacing (for reading)"
+  },
+  "artist": {
+    "meta": {
+      "lifespan": "Lifespan",
+      "birthplace": "Birthplace",
+      "activeIn": "Active in",
+      "workMediums": "Working media",
+      "historicalBadge": "Historical figure",
+      "contemporaryBadge": "Contemporary artist"
+    }
+  },
+  "section": {
+    "tier": {
+      "magnum": "Magnum essay",
+      "cluster": "Cluster"
+    },
+    "miniAtlas": {
+      "aria": "Section — mini map"
+    }
+  },
+  "object": {
+    "tier": {
+      "showcase": "Showcase entry",
+      "catalogue": "Catalogue entry"
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "comingSoon": "Coming soon",
+    "back": "Back",
+    "sources": "Sources",
+    "anonymous": "Anonymous / attributed"
+  },
+  "languages": {
+    "english": "English",
+    "arabic": "Arabic"
+  },
+  "home": {
+    "atlasTitle": "Atlas",
+    "atlasSubtitle": "biennale pavilions in Jeddah and the historical places of making",
+    "directoryTitle": "Directory",
+    "directorySubtitle": "all entries in the corpus",
+    "tierShowcase": "Deeply worked — Showcase tier",
+    "tierCatalogue": "Compact entry — Catalogue tier"
+  },
+  "atlas": {
+    "resetZoom": "Reset zoom",
+    "timelineLabel": "Time:",
+    "timelineAll": "all time",
+    "timelineUpTo": "up to {{year}}",
+    "timelineReset": "Show all time",
+    "searchLabel": "Search objects",
+    "searchPlaceholder": "e.g. astrolabe, kiswah, Iznik",
+    "reset": "clear",
+    "resetLabel": "Clear filters",
+    "flowFilter": "Medium",
+    "venueFilter": "Venue type",
+    "venueTypePavilion": "Biennale pavilion",
+    "venueTypeOrigin": "Place of making",
+    "noMatch": "No matches",
+    "matchCount_one": "{{count}} match",
+    "matchCount_other": "{{count}} matches",
+    "entities": "entries"
+  },
+  "objectsList": {
+    "subtitle": "All objects in the corpus.",
+    "count": "{{count}} entries",
+    "sortLabel": "Sort:",
+    "sortAlphabetical": "Alphabetical",
+    "sortMedium": "By medium",
+    "sortDating": "By date",
+    "sortSection": "By biennale section",
+    "seeAll": "see all",
+    "filterLabel": "Filter:",
+    "filterAll": "All",
+    "filterShowcase": "Showcase",
+    "filterCatalogue": "Catalogue",
+    "countFiltered": "{{shown}} of {{total}} entries"
+  },
+  "artistsList": {
+    "subtitle": "All artists in the corpus.",
+    "count": "{{count}} entries",
+    "sortLabel": "Sort:",
+    "sortAlphabetical": "Alphabetical",
+    "sortLifespan": "By period",
+    "sortHistorical": "Historical first",
+    "sortContemporary": "Contemporary first",
+    "seeAll": "see all",
+    "filterLabel": "Filter:",
+    "filterAll": "All",
+    "filterHistorical": "Historical",
+    "filterContemporary": "Contemporary",
+    "countFiltered": "{{shown}} of {{total}} entries"
+  },
+  "sectionsList": {
+    "subtitle": "All sections in the corpus.",
+    "count": "{{count}} entries",
+    "sortLabel": "Sort:",
+    "sortAlphabetical": "Alphabetical",
+    "sortTier": "By tier",
+    "seeAll": "see all",
+    "filterLabel": "Filter:",
+    "filterAll": "All",
+    "filterMagnum": "Magnum essay",
+    "filterCluster": "Cluster",
+    "countFiltered": "{{shown}} of {{total}} entries"
+  },
+  "flows": {
+    "label": "Medium",
+    "manuscript": "Manuscript & illumination",
+    "ceramic": "Ceramic",
+    "textile": "Textile & carpet",
+    "calligraphy": "Calligraphy",
+    "metalwork": "Metalwork",
+    "jewelry": "Jewelry & precious objects",
+    "architecture": "Architecture",
+    "contemporary-mixed": "Contemporary (mixed media)",
+    "indexTitle": "Medium taxonomy",
+    "indexSubtitle": "Objects in the Biennale move across eight broad media — from manuscript to ceramic to contemporary mixed-media. Below: a definition of each medium and the objects it gathers.",
+    "indexBack": "All flows",
+    "objectCount_one": "{{count}} object",
+    "objectCount_other": "{{count}} objects",
+    "empty": "no entries yet",
+    "emptyNote": "Objects belonging to this medium have not yet entered the corpus. Future editorial passes will fill this page.",
+    "colophon": "This page is generated from the MDX files under /content/flows/; the full content and sources are in each medium's own document."
+  },
+  "about": {
+    "title": "About",
+    "subtitle": "The project's thesis, method and current state — a single colophon-grade page.",
+    "thesisHead": "The project",
+    "methodHead": "Editorial method",
+    "stateHead": "Where the project stands",
+    "sourcesHead": "Source standard",
+    "closingHead": "A closing note",
+    "footerNote": "Mahjar al-Funūn · a scholarly prototype for the Diriyah Islamic Arts Biennale · 2026"
+  },
+  "footer": {
+    "about": "About",
+    "sourceCode": "Source code",
+    "edition": "Edition",
+    "colophonMark": "·"
+  },
+  "share": {
+    "share": "Share this page",
+    "copied": "Link copied",
+    "shared": "Shared"
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "objects": "Objects",
+    "artists": "Artists",
+    "sections": "Sections",
+    "venues": "Venues",
+    "flows": "Flows"
+  }
+}

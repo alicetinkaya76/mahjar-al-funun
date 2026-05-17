@@ -1,0 +1,111 @@
+/* =========================================================================
+   MAHJAR AL-FUNŪN · DESIGN TOKENS
+   Single source of truth for colour, type, spacing.
+
+   Inherited from Riḥlat al-Kalimāt (the sibling project at
+   alicetinkaya76.github.io/rihlat-al-kalimat) with intentional visual
+   kinship: the parchment + gold + lazaward + sepia-ink family is
+   identical, so a visitor crossing from one project to the other
+   recognises the family at a glance. The favicon and OG image carry
+   the same palette by design.
+
+   Mahjar adds two accent tokens (--iznik-blue, --saz-green) drawn from
+   the canonical Iznik fritware palette, reserved for object-detail
+   pages and Mahjar-specific cluster ornamentation. They are not used
+   by the chrome; the chrome stays in the inherited palette.
+   ========================================================================= */
+
+:root {
+  /* ----- Palet — her renk korpustaki bir kelime ya da elyazması malzemeye bağlı ----- */
+  --ink: #1a1612;
+  --parchment: #f4efe6;
+  --parchment-deep: #e8dfcc;
+  --parchment-edge: #d9cdb4;
+  --terracotta: #b8442e;
+  --terracotta-deep: #8b2f1e;
+  --lazaward: #1f3d6b;
+  --lazaward-pale: #4a6a99;
+  --gold-leaf: #a88b3d;
+  --gold-pale: #d4b870;
+  --saffron: #d4923a;
+  --moss: #5a6b4a;
+
+  /* ----- Mahjar accents (reserved for object-detail and cluster ornament) -----
+     Drawn from the canonical Iznik fritware four-colour palette
+     (cobalt + turquoise + sage + bole-red); the bole-red overlaps
+     with --terracotta and is not duplicated. These tokens are NOT
+     used by the chrome — only available on object/section pages
+     that want to evoke a specific medium's colour world. */
+  --iznik-blue: #1a4e8f;     /* the cobalt of Iznik underglaze blue */
+  --saz-green: #3e8a8a;      /* the turquoise-sage of Iznik four-colour ware */
+
+  /* ----- Tipografi aileleri ----- */
+  --serif: 'EB Garamond', 'Garamond', 'Times New Roman', serif;
+  --sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
+  --arabic: 'Amiri', 'Times New Roman', serif;
+  --arabic-ui: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  /* `--display` aslen ayrı bir “başlıklık” font için ayrılmış token; ek
+     font yüklemekten kaçınmak için MVP'de --serif'e eşleniyor (EB
+     Garamond zaten manuscript-y bir serif; başlıklar large fs-3xl/fs-4xl
+     ile zaten `display`-tonunda görünüyor). İleride ayrı bir display
+     yüzü (ör. Cormorant Garamond, Cormorant SC) eklenmek istenirse
+     yalnız bu satır değişir; kullanım sahaları (WordPage/Person/Book/
+     ThemePage/HomePage) zaten `var(--display)` çağırıyor. */
+  --display: var(--serif);
+
+  /* ----- Boşluk ölçeği — 4px tonik üzerine ----- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* ----- Tipografi ölçeği ----- */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.75rem;
+  --fs-4xl: 4rem;
+  --fs-display: 7rem;
+
+  /* ----- Çözümlenmiş tema token'ları (light) ----- */
+  --bg: var(--parchment);
+  --bg-deep: var(--parchment-deep);
+  --bg-edge: var(--parchment-edge);
+  --fg: var(--ink);
+  --fg-muted: #5c544a;
+  --fg-faint: #8a8175;
+  --rule: #c9bfaa;
+  --accent: var(--terracotta);
+  --accent-2: var(--lazaward);
+  --gold: var(--gold-leaf);
+  --highlight: rgba(212, 146, 58, 0.18);
+  --grain-opacity: 0.05;
+  --shadow-soft: 0 1px 0 rgba(26, 22, 18, 0.06);
+}
+
+[data-theme='dark'] {
+  --bg: #0e0b08;
+  --bg-deep: #14100b;
+  --bg-edge: #1f1812;
+  --fg: #ede3d0;
+  --fg-muted: #b5a88e;
+  --fg-faint: #756a5a;
+  --rule: #2e2620;
+  --accent: var(--saffron);
+  --accent-2: var(--lazaward-pale);
+  --gold: var(--gold-pale);
+  --highlight: rgba(212, 184, 112, 0.14);
+  --grain-opacity: 0.08;
+  --shadow-soft: 0 1px 0 rgba(255, 240, 210, 0.04);
+}

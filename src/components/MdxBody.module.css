@@ -1,0 +1,158 @@
+/* =========================================================================
+   MdxBody · typography for marked-rendered Markdown
+   -------------------------------------------------------------------------
+   Applies to BLOCK mode (`<div class>`). Inline mode emits a <span> and
+   inherits the surrounding text style — this stylesheet's reset rules
+   for <p>/<em>/<a>/<strong>/<code> still apply via the .body wrapper.
+
+   The parchment palette and serif/Amiri stacks come from tokens.css and
+   global.css respectively (the [lang='ar'] body rule already switches
+   font-family to Amiri). This file only refines spacing and link colour
+   for rendered Markdown — it does NOT redefine font-family (would fight
+   the global RTL switch).
+
+   Used in:
+   • Stratigraphy stratum bodies and headlines (block + inline)
+   • ObjectPage sources list and metadata fragments (block)
+   • SectionPage narrative / curatorial statement (block) [Phase 7.4+]
+   ========================================================================= */
+
+.body {
+  font-family: var(--serif);
+  font-size: var(--fs-base);
+  line-height: 1.75;
+  color: var(--fg);
+}
+
+/* Arapça vücut: global.css [lang='ar'] zaten Amiri'ye geçiriyor; burada
+   sadece line-height'ı (Amiri için biraz daha açık) ve font-size'ı
+   (1.08rem) global selector'ından miras alıyoruz — override gerekmez. */
+
+.body > p,
+.body p {
+  margin: 0 0 var(--space-4);
+}
+
+.body > p:last-child,
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+.body em,
+.body i {
+  font-style: italic;
+}
+
+.body strong,
+.body b {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* Linkler: terracotta accent, kalın olmayan underline; hover'da
+   underline thick. Museum-catalogue convention: links read as ink
+   under-mark, not as button-ish. */
+.body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.body a:hover,
+.body a:focus-visible {
+  text-decoration-color: var(--accent);
+}
+
+/* Heading-level rules — bodies may carry ## subheaders. Keep the
+   hierarchy clear but DON'T compete with page-level headers (which
+   use --fs-2xl, --fs-3xl). Stratum body headers max out at --fs-md. */
+.body h1,
+.body h2,
+.body h3,
+.body h4 {
+  font-family: var(--display);
+  font-weight: 500;
+  margin: var(--space-6) 0 var(--space-3);
+  line-height: 1.3;
+}
+
+.body h1 { font-size: var(--fs-xl); }
+.body h2 { font-size: var(--fs-lg); }
+.body h3 { font-size: var(--fs-md); }
+.body h4 { font-size: var(--fs-base); }
+
+.body h1:first-child,
+.body h2:first-child,
+.body h3:first-child,
+.body h4:first-child {
+  margin-top: 0;
+}
+
+/* Listeler */
+.body ul,
+.body ol {
+  margin: 0 0 var(--space-4);
+  padding-inline-start: var(--space-6);
+}
+
+.body li {
+  margin-bottom: var(--space-2);
+}
+
+.body li:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline code — for technical terms like file paths in author notes.
+   Mahjar bodies rarely contain it, but if an author writes `nakkaşhane`
+   we want it to read as light-weight tag, not a code-block. */
+.body code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  background: var(--bg-deep);
+  border-radius: 3px;
+  color: var(--fg-muted);
+}
+
+.body pre {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.body pre code {
+  background: transparent;
+  padding: 0;
+  color: var(--fg);
+}
+
+/* Blockquote — for verse citations or pull-quotes; vertical rule on the
+   inline-start side picks up RTL automatically via logical properties. */
+.body blockquote {
+  margin: var(--space-4) 0;
+  padding: var(--space-2) var(--space-4);
+  border-inline-start: 3px solid var(--gold);
+  color: var(--fg-muted);
+  font-style: italic;
+}
+
+.body blockquote p {
+  margin: 0;
+}
+
+/* Horizontal rule — used to separate sub-sections inside a body. */
+.body hr {
+  margin: var(--space-6) 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}

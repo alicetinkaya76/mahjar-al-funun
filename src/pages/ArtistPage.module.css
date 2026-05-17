@@ -1,0 +1,423 @@
+/* =========================================================================
+   ArtistPage · entity-detail layout for Artist entries
+   -------------------------------------------------------------------------
+   Idiomatic cousin of ObjectPage.module.css. Shares the same overall
+   shape — page width, header chrome, metadata grid, section titles,
+   related cards, sources list, footer nav — and adds artist-specific
+   elements: biography prose block, role-badge chip row, and the circle
+   member grid.
+
+   The shared classes (`.page`, `.header`, `.kicker`, `.title`, etc.)
+   intentionally mirror ObjectPage's values rather than composing or
+   importing from it. This is the explicit pattern requested in the
+   Session 3 brief: "idiomatic cousins". Each page owns its own CSS
+   module so the bundle splits cleanly; the duplication is acceptable
+   (~9-10 KB per page module, gzipped) and keeps the pages independently
+   modifiable in later phases.
+   ========================================================================= */
+
+.page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-16);
+  color: var(--fg);
+}
+
+.loading {
+  color: var(--fg-faint);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ── HEADER ───────────────────────────────────────────────────── */
+.header {
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .kicker {
+  font-family: var(--arabic-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+.kickerDot {
+  opacity: 0.6;
+}
+
+.tier {
+  color: var(--gold);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-3xl);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+[lang='ar'] .title {
+  font-family: var(--arabic);
+  font-size: var(--fs-3xl);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.titleAlt {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-xl);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+.titleAlt[lang='en'] {
+  font-family: var(--serif);
+}
+.titleAlt[lang='ar'] {
+  font-family: var(--arabic);
+  font-size: var(--fs-2xl);
+}
+
+.metaIntro {
+  margin: var(--space-6) 0;
+  color: var(--fg-muted);
+  font-style: italic;
+}
+
+/* ── ROLE BADGES (chip row) ───────────────────────────────────── */
+.roleBadges {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.roleBadge {
+  display: inline-block;
+  padding: 0.18em 0.7em;
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+[lang='ar'] .roleBadge {
+  font-family: var(--arabic-ui);
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+}
+
+/* ── BIOGRAPHY ────────────────────────────────────────────────── */
+.biography {
+  margin: 0 0 var(--space-12);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--rule);
+}
+
+.biographyBody {
+  /* MdxBody.module.css supplies paragraph styling; we only need to
+     ensure the wrapper itself doesn't add extra top margin. */
+}
+
+.biographyBody :global(p) {
+  font-family: var(--serif);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--fg);
+}
+
+[lang='ar'] .biographyBody :global(p) {
+  font-family: var(--arabic);
+  font-size: var(--fs-md);
+  line-height: 1.95;
+}
+
+/* ── METADATA GRID ────────────────────────────────────────────── */
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-6) var(--space-8);
+  margin: 0 0 var(--space-12);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.metaLabel {
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  line-height: 1.4;
+}
+
+[lang='ar'] .metaLabel {
+  font-family: var(--arabic-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.metaValue {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-base);
+  color: var(--fg);
+  line-height: 1.55;
+}
+
+[lang='ar'] .metaValue {
+  font-family: var(--arabic);
+  font-size: var(--fs-md);
+  line-height: 1.85;
+}
+
+/* ── SECTION TITLES ───────────────────────────────────────────── */
+.sectionTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  color: var(--fg-muted);
+  margin: 0 0 var(--space-6);
+  letter-spacing: 0.02em;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+[lang='ar'] .sectionTitle {
+  font-family: var(--arabic);
+  font-size: var(--fs-2xl);
+  letter-spacing: 0;
+}
+
+/* ── RELATED (worksDisplayed) ─────────────────────────────────── */
+.related {
+  margin: var(--space-12) 0;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--space-4);
+}
+
+/* ── CIRCLE (workshop members) ────────────────────────────────── */
+.circle {
+  margin: var(--space-12) 0;
+}
+
+.circleLabel {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--fs-md);
+  color: var(--fg-muted);
+  line-height: 1.55;
+  margin: 0 0 var(--space-6);
+}
+
+[lang='ar'] .circleLabel {
+  font-family: var(--arabic);
+  font-style: normal;
+  font-size: var(--fs-lg);
+  line-height: 1.85;
+}
+
+.circleMembers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-3);
+}
+
+.circleMemberItem {
+  /* Tile container — Link wrapper (when present) lives inside. */
+}
+
+.circleMemberLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.circleMemberLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.circleMember {
+  padding: var(--space-4);
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  height: 100%;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.circleMemberLink:hover .circleMember,
+.circleMemberLink:focus-visible .circleMember {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--bg-deep) 70%, var(--bg-edge));
+}
+
+.circleMemberName {
+  margin: 0 0 var(--space-1);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  line-height: 1.35;
+  color: var(--fg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+[lang='ar'] .circleMemberName {
+  font-family: var(--arabic);
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+}
+
+.circleMemberArabic {
+  font-family: var(--arabic);
+  font-size: var(--fs-md);
+  color: var(--fg-muted);
+}
+
+.circleMemberYears {
+  margin: 0 0 var(--space-2);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--fg-faint);
+}
+
+[lang='ar'] .circleMemberYears {
+  font-family: var(--arabic-ui);
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+}
+
+.circleMemberNote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .circleMemberNote {
+  font-family: var(--arabic);
+  font-size: var(--fs-base);
+  line-height: 1.85;
+}
+
+/* ── SOURCES ──────────────────────────────────────────────────── */
+.sources {
+  margin: var(--space-12) 0;
+}
+
+.sourcesList {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  font-family: var(--serif);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .sourcesList {
+  font-family: var(--arabic);
+  font-size: var(--fs-base);
+  line-height: 1.9;
+}
+
+.sourceItem {
+  margin-bottom: var(--space-3);
+}
+
+.sourceItem:last-child {
+  margin-bottom: 0;
+}
+
+/* ── FOOTER NAV ───────────────────────────────────────────────── */
+.footerNav {
+  margin-top: var(--space-16);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.backLink {
+  font-family: var(--sans);
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color 0.15s ease;
+}
+
+[lang='ar'] .backLink {
+  font-family: var(--arabic-ui);
+  font-size: var(--fs-base);
+  letter-spacing: 0;
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+  color: var(--accent);
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .page {
+    padding: var(--space-8) var(--space-4) var(--space-12);
+  }
+  .title {
+    font-size: var(--fs-2xl);
+  }
+  [lang='ar'] .title {
+    font-size: var(--fs-2xl);
+  }
+  .metaGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .circleMembers {
+    grid-template-columns: 1fr;
+  }
+}

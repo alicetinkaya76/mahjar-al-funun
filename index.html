@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mahjar al-Funūn — مَهجَرُ الفُنون — bilingual EN/AR interactive guide prototype for the Diriyah Islamic Arts Biennale."
+    />
+
+    <!--
+      Favicon — inherited Riḥlat manuscript-pin aesthetic; refine in Phase 5.
+      SVG primary; PNG apple-touch-icon fallback for legacy iOS Safari.
+    -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!--
+      Open Graph + Twitter Card metadata.
+
+      Production origin is injected at build-time via SITE_ORIGIN env var
+      (CI workflow YAML sets it to https://alicetinkaya76.github.io/mahjar-al-funun/).
+      Placeholder origin "https://mahjar.example" is path-relative-safe.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mahjar al-Funūn" />
+    <meta property="og:title" content="Mahjar al-Funūn — Bilingual Guide to the Diriyah Islamic Arts Biennale" />
+    <meta
+      property="og:description"
+      content="A bilingual (EN/AR) scholarly companion to objects, artists and sections of the Islamic Arts Biennale. Object · Artist · Section · Venue · Flow."
+    />
+    <meta property="og:image" content="https://mahjar.example/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mahjar al-Funūn — manuscript-aesthetic banner with the bilingual brand mark." />
+    <meta property="og:url" content="https://mahjar.example/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mahjar al-Funūn — Bilingual Guide to the Diriyah Islamic Arts Biennale" />
+    <meta
+      name="twitter:description"
+      content="A bilingual (EN/AR) scholarly companion to objects, artists and sections of the Islamic Arts Biennale."
+    />
+    <meta name="twitter:image" content="https://mahjar.example/og-image.png" />
+    <meta name="twitter:image:alt" content="Manuscript-aesthetic banner with the bilingual brand mark." />
+
+    <link rel="canonical" href="https://mahjar.example/" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Lateef:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Theme flicker prevention — same pattern as Riḥlat (Session 7/30.κ-prime).
+      public/theme-bootstrap.js reads localStorage('mahjar-theme') and sets
+      data-theme attribute synchronously before body parse.
+
+      Note: Riḥlat used 'rihla-theme' key; Mahjar uses 'mahjar-theme' so users
+      who visit both projects don't get crossed wires.
+    -->
+    <script src="/theme-bootstrap.js"></script>
+
+    <!--
+      GitHub Pages SPA fallback (inherited from Riḥlat 7/39). public/404.html
+      redirect encodes the path into the query string; this script reverses
+      that before React Router boots.
+    -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+
+    <title>Mahjar al-Funūn · مَهجَرُ الفُنون</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

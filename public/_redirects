@@ -1,0 +1,27 @@
+# Mahjar al-Funūn · _redirects
+#
+# Netlify + Cloudflare Pages compatible format. GitHub Pages ignores
+# this file (its SPA fallback is handled via public/404.html); only
+# relevant if Mahjar is deployed to Netlify or CF Pages.
+#
+# Ordering matters: the first matching rule wins; specific rules first.
+#
+# (1) Direct-serve config files (robots.txt, sitemap.xml, favicon.svg,
+#     og-image.png|svg, apple-touch-icon.png) — no _redirects match,
+#     natural static serving applies.
+#     Hashed assets under /assets/* — long-cache headers in _headers;
+#     no redirect needed.
+#
+# (2) Root `/` Accept-Language redirect — Mahjar supports EN + AR only.
+#     Arabic readers → /ar
+#     Everyone else → /en
+#
+# (3) SPA fallback — every other route serves index.html so the client
+#     router can resolve it. 200 status = rewrite (not a redirect).
+
+# (2) Accept-Language root redirect
+/    /ar  302  Language=ar
+/    /en  302
+
+# (3) SPA fallback
+/*   /index.html   200

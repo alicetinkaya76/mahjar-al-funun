@@ -1,0 +1,201 @@
+/* =========================================================================
+   Stratigraphy · 5-stratum vertical timeline
+   -------------------------------------------------------------------------
+   Layout: a 2-column grid per stratum item.
+     • marker column (44px) — number-in-circle + a vertical rule that
+       runs through the dot to connect adjacent strata
+     • content column      — kicker, meta, headline, body
+
+   The vertical rule is implemented as a long ::before pseudo-element on
+   the <ol>, sitting BEHIND the dot markers. This avoids the
+   border-on-each-li hack that needs hairline tuning between items.
+
+   RTL: logical properties (margin-inline-*, padding-inline-*,
+   border-inline-*) handle the flip automatically when the document is
+   marked <html dir="rtl">. The marker column moves from the left to the
+   right; the timeline rule follows.
+
+   Phase 7 simplification: equal spacing only. Year-proportional spacing
+   (i18n keys stratigraphy.modeProportional*) is deferred per handoff §4.
+   ========================================================================= */
+
+.stratigraphy {
+  margin: var(--space-12) 0;
+}
+
+.sectionTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-xl);
+  color: var(--fg-muted);
+  margin: 0 0 var(--space-8);
+  letter-spacing: 0.02em;
+  /* A soft hairline under the section title — picks up the gold-leaf
+     token used elsewhere for "ceremonial" rules (atlas, footer brand). */
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+[lang='ar'] .sectionTitle {
+  font-family: var(--arabic);
+  font-size: var(--fs-2xl);
+  letter-spacing: 0;
+}
+
+/* Reset the <ol> default list-style; we draw our own markers. */
+.list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The vertical rule that runs through the marker dots. We position it on
+   the inline-start (left in LTR, right in RTL) at 21px (half the marker
+   column 44px - 1px rule width / 2 ≈ 21.5px ≈ 21px is fine). */
+.list::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-start: 21px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.stratum {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+.stratum:last-child {
+  margin-bottom: 0;
+}
+
+/* MARKER · the number-in-circle. Sits ON TOP of the timeline rule
+   thanks to background-color matching the page background. */
+.marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 0.1rem; /* visual centering against kicker baseline */
+}
+
+.markerDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  /* In Arabic the digits inside read with EN-LRD; force LTR so 1..5 stay
+     numeric in the visual flow regardless of page direction. */
+  direction: ltr;
+}
+
+/* When the page direction is RTL, the marker dot's NUMBER still reads
+   1..5 in LTR. Browsers honor the inline `direction: ltr` above. */
+
+/* CONTENT column */
+.content {
+  /* The first paragraph of each stratum aligns visually with the marker
+     dot. No special padding-top needed — `padding-top: 0.1rem` on the
+     marker is the calibration. */
+}
+
+.kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  line-height: 1.4;
+}
+
+[lang='ar'] .kicker {
+  font-family: var(--arabic-ui);
+  text-transform: none; /* Arabic has no case; uppercase is meaningless */
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+.kickerNum {
+  color: var(--gold);
+  margin-inline-end: 0.4em;
+  font-weight: 600;
+}
+
+.kickerTitle {
+  /* inherits */
+}
+
+.meta {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--fg-faint);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+[lang='ar'] .meta {
+  font-style: normal; /* Arabic italics are visually noisy; rely on
+                          colour-faint contrast instead */
+}
+
+.headline {
+  margin: 0 0 var(--space-4);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+  color: var(--fg);
+}
+
+[lang='ar'] .headline {
+  font-family: var(--arabic);
+  font-size: var(--fs-xl);
+  line-height: 1.65;
+}
+
+/* The MdxBody emits a <span> in inline mode; ensure it inherits cleanly. */
+.headlineInner {
+  /* nothing to override — inherit from .headline */
+}
+
+.bodyWrap {
+  margin-top: var(--space-3);
+  color: var(--fg);
+}
+
+/* ===========================================================
+   Responsive — collapse marker column on narrow screens
+   =========================================================== */
+@media (max-width: 480px) {
+  .stratum {
+    grid-template-columns: 36px 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+  .list::before {
+    inset-inline-start: 17px;
+  }
+  .markerDot {
+    width: 24px;
+    height: 24px;
+    font-size: var(--fs-xs);
+  }
+}

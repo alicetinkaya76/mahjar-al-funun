@@ -1,0 +1,11 @@
+# Mahjar al-Funūn · robots.txt
+#
+# Static site published on GitHub Pages. No rate limits or restrictions
+# required. The Sitemap line points to the production sitemap, whose
+# absolute URLs (origin baked in at build time via SITE_ORIGIN env or
+# data/site-config.json) tell search engines where to find every entry.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://alicetinkaya76.github.io/mahjar-al-funun/sitemap.xml

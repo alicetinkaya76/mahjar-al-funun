@@ -1,0 +1,141 @@
+/* =========================================================================
+   CrossLinkCard · clickable card to another corpus entity
+   -------------------------------------------------------------------------
+   Used on ObjectPage (relatedObjects), ArtistPage (worksDisplayed) and
+   the workshop circle. A card has a kicker (entity type), a title (the
+   target's localized title), an optional note (curator's bridge), and
+   a directional arrow that drifts on hover.
+
+   RTL: the arrow → is mirrored to ← via a transform when the document
+   is RTL. Logical properties carry the padding/border-radius.
+   ========================================================================= */
+
+.cardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.card {
+  position: relative;
+  display: block;
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4);
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  height: 100%;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cardLink:hover .card,
+.cardLink:focus-visible .card {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--bg-deep) 70%, var(--bg-edge));
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  line-height: 1.4;
+}
+
+[lang='ar'] .kicker {
+  font-family: var(--arabic-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.85em;
+  padding: 0.05em 0.5em;
+  background: var(--bg-edge);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--fg-faint);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+[lang='ar'] .title {
+  font-family: var(--arabic);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+}
+
+.note {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .note {
+  font-family: var(--arabic);
+  font-size: var(--fs-base);
+  line-height: 1.85;
+}
+
+.arrow {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  inset-block-start: var(--space-4);
+  font-family: var(--serif);
+  font-size: var(--fs-md);
+  color: var(--gold);
+  line-height: 1;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* In RTL, mirror the arrow glyph (→ becomes ← visually). */
+[dir='rtl'] .arrow {
+  transform: scaleX(-1);
+}
+
+/* Hover/focus: drift the arrow toward the reading direction. We use a
+   custom property so the transform composes with the RTL flip above. */
+.cardLink:hover .arrow,
+.cardLink:focus-visible .arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+[dir='rtl'] .cardLink:hover .arrow,
+[dir='rtl'] .cardLink:focus-visible .arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* PLANNED variant — muted, no hover. */
+.planned {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.planned:hover {
+  border-color: var(--rule);
+  background: var(--bg-deep);
+}

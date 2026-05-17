@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mahjar al-Funūn — Open Graph image source.
+
+  Dimensions: 1200 × 630, the canonical Facebook OG + Twitter Card
+  "summary_large_image" ratio (1.91 : 1).
+
+  Palette inherited from the Riḥlat brand (parchment + gold +
+  lazaward + sepia-ink) — visual kinship across the two projects.
+
+  Composition:
+    LEFT (0—720)  bilingual brand mark stacked:
+                  "Mahjar al-Funūn"   (EB Garamond, large)
+                  "مَهجَرُ الفُنون"     (Amiri)
+                  thin sepia divider
+                  tagline:
+                    "Bilingual scholarly guide to the
+                     Diriyah Islamic Arts Biennale."
+
+    RIGHT (720—1200)  canopy-pin scene:
+                  A central pin marks the Western Hajj Terminal
+                  in Jeddah (gold mark within a lazaward halo);
+                  four faint rays radiate to four origin places
+                  (Istanbul, Tabriz, Cairo, Iznik) — the geographies
+                  of the five pilot objects. The corner ✦ stars
+                  remain.
+
+  Production:
+    This SVG is the source of truth. The PNG (public/og-image.png)
+    is regenerated externally with ImageMagick — a one-time step,
+    not part of the build pipeline:
+
+      magick convert -background none -density 96 \
+        public/og-image.svg public/og-image.png
+
+    Until that step is taken, social-media previews will fall back
+    to the SVG via the og:image meta tag, which most platforms now
+    accept (Twitter/X, LinkedIn, Slack); Facebook requires the PNG.
+-->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1200 630"
+  width="1200" height="630"
+  font-family="EB Garamond, serif"
+>
+  <!-- Parchment background -->
+  <rect width="1200" height="630" fill="#f4ecd8" />
+
+  <!-- Inner manuscript frame (20 px inset) -->
+  <rect
+    x="20" y="20"
+    width="1160" height="590"
+    rx="14" ry="14"
+    fill="none"
+    stroke="#5a4a36"
+    stroke-width="1.2"
+    opacity="0.35"
+  />
+
+  <!-- Four corner ✦ stars (Riḥlat-Mahjar visual signature) -->
+  <g fill="#5a4a36" opacity="0.55" font-size="28" text-anchor="middle">
+    <text x="48" y="56">✦</text>
+    <text x="1152" y="56">✦</text>
+    <text x="48" y="608">✦</text>
+    <text x="1152" y="608">✦</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- LEFT PANEL — bilingual brand stack                       -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- Brand mark (EN) -->
+  <text
+    x="80" y="190"
+    font-size="80"
+    font-weight="500"
+    fill="#5a4a36"
+    letter-spacing="-1"
+  >Mahjar al-Funūn</text>
+
+  <!-- Brand mark (AR) — Amiri preferred; falls back to serif on rasterisers
+       that lack the font (PNG-render machine should have Amiri installed). -->
+  <text
+    x="80" y="280"
+    font-size="68"
+    font-family="Amiri, Lateef, serif"
+    fill="#5a4a36"
+    opacity="0.85"
+  >مَهجَرُ الفُنون</text>
+
+  <!-- Thin sepia divider -->
+  <line
+    x1="80" y1="330"
+    x2="640" y2="330"
+    stroke="#5a4a36"
+    stroke-width="0.8"
+    opacity="0.45"
+  />
+
+  <!-- Tagline — two lines, mid-weight serif -->
+  <text
+    x="80" y="380"
+    font-size="30"
+    fill="#5a4a36"
+    opacity="0.80"
+  >Bilingual scholarly guide to the</text>
+  <text
+    x="80" y="422"
+    font-size="30"
+    fill="#5a4a36"
+    opacity="0.80"
+  >Islamic Arts Biennale, Jeddah.</text>
+
+  <!-- Edition footer -->
+  <text
+    x="80" y="540"
+    font-size="22"
+    fill="#5a4a36"
+    opacity="0.55"
+    letter-spacing="0.5"
+  >Edition 0.1 · prototype · v0.1.0</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- RIGHT PANEL — canopy-pin scene                           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!--
+    Central pin at (970, 320). Gold mark r=22 within a lazaward
+    halo (r=58 stroke-only). Around it, four faint rays radiate to
+    four corner cardinal points where origin labels sit:
+      NW : Istanbul (top-left of right panel)
+      NE : Tabriz   (top-right)
+      SW : Cairo    (bottom-left)
+      SE : Iznik    (bottom-right)
+    Lazaward stroke, faint (opacity 0.35), no arrowheads — these
+    are *routes*, not arrows.
+  -->
+
+  <!-- Routes (drawn first so the pin sits on top) -->
+  <g stroke="#1f4e7a" stroke-width="1.6" opacity="0.35" fill="none" stroke-linecap="round">
+    <line x1="970" y1="320" x2="830" y2="180" />   <!-- Istanbul (NW) -->
+    <line x1="970" y1="320" x2="1110" y2="180" />  <!-- Tabriz (NE) -->
+    <line x1="970" y1="320" x2="830" y2="460" />   <!-- Cairo (SW) -->
+    <line x1="970" y1="320" x2="1110" y2="460" />  <!-- Iznik (SE) -->
+  </g>
+
+  <!-- Origin pins — small gold dots at the four termini -->
+  <g fill="#c9941b" opacity="0.75">
+    <circle cx="830" cy="180" r="6" />
+    <circle cx="1110" cy="180" r="6" />
+    <circle cx="830" cy="460" r="6" />
+    <circle cx="1110" cy="460" r="6" />
+  </g>
+
+  <!-- Origin labels — small sepia, EN only on OG image (legibility) -->
+  <g font-size="20" fill="#5a4a36" opacity="0.70" text-anchor="middle" font-family="EB Garamond, serif">
+    <text x="830" y="160">Istanbul</text>
+    <text x="1110" y="160">Tabriz</text>
+    <text x="830" y="494">Cairo</text>
+    <text x="1110" y="494">Iznik</text>
+  </g>
+
+  <!-- Central pin: lazaward halo (stroke only) -->
+  <circle
+    cx="970" cy="320"
+    r="58"
+    fill="#f4ecd8"
+    stroke="#1f4e7a"
+    stroke-width="2.4"
+    opacity="0.85"
+  />
+
+  <!-- Central pin: gold mark (solid) -->
+  <circle
+    cx="970" cy="320"
+    r="22"
+    fill="#c9941b"
+    stroke="#5a4a36"
+    stroke-width="1.2"
+  />
+
+  <!-- Centre dot — illuminated-manuscript accent -->
+  <circle cx="970" cy="320" r="4" fill="#5a4a36" opacity="0.7" />
+
+  <!-- Pin label: "Jeddah" beneath the halo -->
+  <text
+    x="970" y="408"
+    font-size="22"
+    fill="#5a4a36"
+    opacity="0.80"
+    text-anchor="middle"
+    font-family="EB Garamond, serif"
+  >Jeddah · Western Hajj Terminal</text>
+</svg>

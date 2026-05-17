@@ -1,0 +1,10 @@
+{
+  "_comment": "Mahjar al-Funūn site config. Source of truth for production origin, used by Vite (vite.config.ts → mahjarOriginInject) and the sitemap generator (scripts/generate-sitemap.mjs). When the real GitHub Pages URL is live, update `origin` here. SITE_ORIGIN env still overrides this file.",
+  "origin": "https://alicetinkaya76.github.io/mahjar-al-funun",
+  "_originStatus": "planned",
+  "_originStatusOptions": [
+    "placeholder — real URL not yet live",
+    "planned — alicetinkaya76.github.io/mahjar-al-funun (GitHub Pages, MVP target)",
+    "production — canonical domain if Phase 2 outreach yields one"
+  ]
+}

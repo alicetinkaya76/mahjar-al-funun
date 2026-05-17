@@ -1,0 +1,138 @@
+/* =========================================================================
+   LeafletAtlas · the world map of pavilions + origin places
+   -------------------------------------------------------------------------
+   Leaflet's MapContainer collapses to height 0 unless the container has
+   a positive height — this module supplies it. The popup is styled to
+   match the Mahjar parchment register: serif/Amiri stack, ink-on-cream
+   palette, no Leaflet-default white-with-blue-link feel.
+   ========================================================================= */
+
+.atlas {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.map {
+  width: 100%;
+  height: 60vh;
+  min-height: 24rem;
+  max-height: 36rem;
+  /* Subtle desaturation on the tile layer so OSM's bright colours sit
+     under Mahjar's quieter parchment chrome. The pin overlay stays
+     fully saturated because filter affects only the tile <img>s when
+     Leaflet renders them — the SVG marker layer is rendered on a
+     separate canvas/SVG above. */
+  filter: saturate(0.6) sepia(0.05);
+}
+
+/* ── POPUP — re-style Leaflet's defaults ──────────────────────── */
+
+/* Leaflet's popup uses .leaflet-popup-content-wrapper as the rounded
+   white panel, and .leaflet-popup-content as the inner padding box.
+   We override both as :global selectors so they apply to the popup
+   nodes Leaflet creates outside our React tree. */
+
+.atlas :global(.leaflet-popup-content-wrapper) {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgba(58, 42, 20, 0.18);
+}
+
+.atlas :global(.leaflet-popup-tip) {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+}
+
+.atlas :global(.leaflet-popup-content) {
+  margin: var(--space-3) var(--space-4);
+  font-family: var(--serif);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--fg);
+}
+
+.popupKicker {
+  margin: 0 0 var(--space-1);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+[lang='ar'] .popupKicker {
+  font-family: var(--arabic-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+.popupName {
+  margin: 0 0 var(--space-2);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  color: var(--fg);
+}
+
+[lang='ar'] .popupName {
+  font-family: var(--arabic);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+.popupDescription {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .popupDescription {
+  font-family: var(--arabic);
+  font-size: var(--fs-base);
+  line-height: 1.85;
+}
+
+/* ── ATTRIBUTION — tone down the link colour ──────────────────── */
+.atlas :global(.leaflet-control-attribution) {
+  background: rgba(244, 235, 215, 0.85);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  color: var(--fg-muted);
+}
+
+.atlas :global(.leaflet-control-attribution a) {
+  color: var(--accent);
+}
+
+/* ── ZOOM CONTROL — match parchment palette ───────────────────── */
+.atlas :global(.leaflet-control-zoom) {
+  border: 1px solid var(--rule);
+}
+
+.atlas :global(.leaflet-control-zoom a) {
+  background: var(--bg);
+  color: var(--fg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.atlas :global(.leaflet-control-zoom a:hover) {
+  background: var(--bg-deep);
+  color: var(--accent);
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .map {
+    height: 50vh;
+    min-height: 18rem;
+  }
+}

@@ -1,0 +1,101 @@
+name: Deploy to GitHub Pages
+
+# Mahjar al-Funūn — GitHub Pages deploy workflow.
+#
+# Triggers:
+#   1. push to main → automatic deploy
+#   2. workflow_dispatch → manual run (with optional custom_domain input)
+#
+# Pipeline:
+#   build job (Node 22):
+#     npm ci → npm run validate → npm run typecheck → npm run build
+#   deploy job:
+#     upload-pages-artifact → deploy-pages
+#
+# BASE_PATH is derived from the repo name automatically:
+#   `${{ github.event.repository.name }}` → `/mahjar-al-funun/`
+# If the project ever moves to a custom domain, set custom_domain=true
+# in a manual run (or change the default below).
+#
+# SITE_ORIGIN — for sitemap.xml absolute URLs + meta tag injection.
+# Defaults to https://<owner>.github.io/<repo>; can be overridden in a
+# manual run (workflow_dispatch input) once a custom domain is wired.
+#
+# First-time repo setup:
+#   Settings → Pages → Source: "GitHub Actions"
+#   (Don't deploy from a branch; the workflow uploads a Pages artifact.)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      custom_domain:
+        description: 'Custom domain in use? (yes → base path becomes /)'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+      site_origin:
+        description: 'Override SITE_ORIGIN (e.g. https://mahjar.example.org)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate corpus invariants
+        run: npm run validate
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Build
+        env:
+          # custom_domain=true → '/' ; otherwise '/<repo-name>/'
+          BASE_PATH: ${{ inputs.custom_domain == 'true' && '/' || format('/{0}/', github.event.repository.name) }}
+          # Workflow input wins; otherwise derive github.io URL.
+          SITE_ORIGIN: ${{ inputs.site_origin != '' && inputs.site_origin || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

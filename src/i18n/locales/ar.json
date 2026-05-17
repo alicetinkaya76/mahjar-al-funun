@@ -1,0 +1,205 @@
+{
+  "nav": {
+    "brand": "Mahjar al-Funūn",
+    "brandArabic": "مَهجَرُ الفُنون",
+    "home": "الصَّفحةُ الرَّئيسة",
+    "toggleTheme": "تَبديلُ السِّمَة",
+    "toggleThemeToLight": "التَّحوُّلُ إلى السِّمَةِ الفاتِحة",
+    "toggleThemeToDark": "التَّحوُّلُ إلى السِّمَةِ الدَّاكنة",
+    "languageSwitch": {
+      "label": "اللُّغة",
+      "en": "EN",
+      "ar": "العربيّة"
+    }
+  },
+  "entities": {
+    "object": "أَثَر",
+    "artist": "فَنّان",
+    "section": "قِسم",
+    "venue": "مَكان",
+    "flow": "وَسيط",
+    "objectPlural": "آثار",
+    "artistPlural": "فَنّانون",
+    "sectionPlural": "أَقسام",
+    "venuePlural": "أَمكِنة",
+    "flowPlural": "وَسائط"
+  },
+  "sections": {
+    "sources": "المَصادِر",
+    "provenance": "المَنشَأُ — خَمسُ طَبَقات",
+    "objectsDisplayed": "الآثارُ المَعروضة",
+    "worksDisplayed": "الأَعمالُ المَعروضة",
+    "biennialSection": "قِسمُ البِيِنالة",
+    "currentLocation": "المَوقِعُ الحاليّ",
+    "originVenue": "مَكانُ الصُّنع",
+    "relatedObjects": "آثارٌ ذاتُ صِلة",
+    "circle": "المَحفِلُ والوَرشة",
+    "artistsInSection": "فَنّانو هذا القِسم",
+    "venueAnchors": "الأَمكِنة",
+    "curator": "أَمينُ المَعرِض",
+    "curatorialStatement": "بَيانُ القَيِّمِ الفَنّيّ",
+    "narrative": "السَّردِيّة",
+    "medium": "الوَسيط",
+    "dating": "التَّأريخ",
+    "dimensions": "الأَبعاد",
+    "attribution": "النِّسبة"
+  },
+  "stratigraphy": {
+    "modeProportionalInactive": "التَّحوُّلُ إلى التَّباعُدِ النِّسبيِّ بالسِّنين (إظهارُ المَسافاتِ الحَقيقيّة)",
+    "modeProportionalActive": "العَودةُ إلى التَّباعُدِ المُتَساوي (للقِراءة)"
+  },
+  "artist": {
+    "meta": {
+      "lifespan": "الفَترةُ الزَّمَنيّة",
+      "birthplace": "مَكانُ الميلاد",
+      "activeIn": "نَشِطَ في",
+      "workMediums": "الوَسائطُ التي يَعمَلُ بها",
+      "historicalBadge": "شَخصيّةٌ تاريخيّة",
+      "contemporaryBadge": "فَنّانٌ مُعاصِر"
+    }
+  },
+  "section": {
+    "tier": {
+      "magnum": "مَقالةٌ مَوسوعيّة",
+      "cluster": "عُنقود"
+    },
+    "miniAtlas": {
+      "aria": "القِسم — خَريطةٌ مُصَغَّرة"
+    }
+  },
+  "object": {
+    "tier": {
+      "showcase": "مَدخَلٌ مَوسوعيّ",
+      "catalogue": "مَدخَلٌ مُختَصَر"
+    }
+  },
+  "common": {
+    "loading": "جارٍ التَّحميل…",
+    "comingSoon": "قَريبًا",
+    "back": "عَودة",
+    "sources": "المَصادِر",
+    "anonymous": "مَجهولُ النِّسبة"
+  },
+  "languages": {
+    "english": "الإنجليزيّة",
+    "arabic": "العَربيّة"
+  },
+  "home": {
+    "atlasTitle": "الأَطلَس",
+    "atlasSubtitle": "أَجنِحةُ البِيِنالةِ في جُدّة وَأَمكِنةُ الصُّنعِ التَّاريخيّة",
+    "directoryTitle": "الفِهرِس",
+    "directorySubtitle": "جميعُ المَداخِلِ في المَجموعة",
+    "tierShowcase": "مَدروسٌ بعُمق — طَبَقةُ العَرضِ الموسوعيّ",
+    "tierCatalogue": "مَدخَلٌ مُختَصَر — طَبَقةُ الكَتالوج"
+  },
+  "atlas": {
+    "resetZoom": "إعادةُ ضَبطِ التَّكبير",
+    "timelineLabel": "الزَّمَن:",
+    "timelineAll": "كُلُّ الأَزمِنة",
+    "timelineUpTo": "حَتّى {{year}}",
+    "timelineReset": "عَرضُ كُلِّ الأَزمِنة",
+    "searchLabel": "البَحثُ في الآثار",
+    "searchPlaceholder": "مَثَلاً: أُسطُرلاب، كِسوة، إزنيق",
+    "reset": "مَسح",
+    "resetLabel": "إزالةُ المُرَشِّحات",
+    "flowFilter": "الوَسيط",
+    "venueFilter": "نَوعُ المَكان",
+    "venueTypePavilion": "جَناحُ البِيِنالة",
+    "venueTypeOrigin": "مَكانُ الصُّنع",
+    "noMatch": "لا تَطابُق",
+    "matchCount_one": "تَطابُقٌ واحِد",
+    "matchCount_other": "{{count}} تَطابُقات",
+    "entities": "مَداخِل"
+  },
+  "objectsList": {
+    "subtitle": "جَميعُ الآثارِ في المَجموعة.",
+    "count": "{{count}} مَدخَلًا",
+    "sortLabel": "ترتيب:",
+    "sortAlphabetical": "أَبجَديّ",
+    "sortMedium": "بحَسَبِ الوَسيط",
+    "sortDating": "بحَسَبِ التَّأريخ",
+    "sortSection": "بحَسَبِ قِسمِ البِيِنالة",
+    "seeAll": "عَرضُ الكُلّ",
+    "filterLabel": "تَصفية:",
+    "filterAll": "الكُلّ",
+    "filterShowcase": "موسوعيّ",
+    "filterCatalogue": "كَتالوج",
+    "countFiltered": "{{shown}} مِن {{total}} مَدخَلًا"
+  },
+  "artistsList": {
+    "subtitle": "جَميعُ الفَنّانينَ في المَجموعة.",
+    "count": "{{count}} مَدخَلًا",
+    "sortLabel": "ترتيب:",
+    "sortAlphabetical": "أَبجَديّ",
+    "sortLifespan": "بحَسَبِ الحِقبة",
+    "sortHistorical": "التَّاريخيّونَ أَوَّلًا",
+    "sortContemporary": "المُعاصِرونَ أَوَّلًا",
+    "seeAll": "عَرضُ الكُلّ",
+    "filterLabel": "تَصفية:",
+    "filterAll": "الكُلّ",
+    "filterHistorical": "تاريخيّ",
+    "filterContemporary": "مُعاصِر",
+    "countFiltered": "{{shown}} مِن {{total}} مَدخَلًا"
+  },
+  "sectionsList": {
+    "subtitle": "جَميعُ الأَقسامِ في المَجموعة.",
+    "count": "{{count}} مَدخَلًا",
+    "sortLabel": "ترتيب:",
+    "sortAlphabetical": "أَبجَديّ",
+    "sortTier": "بحَسَبِ المُستوى",
+    "seeAll": "عَرضُ الكُلّ",
+    "filterLabel": "تَصفية:",
+    "filterAll": "الكُلّ",
+    "filterMagnum": "مَقالةٌ مَوسوعيّة",
+    "filterCluster": "عُنقود",
+    "countFiltered": "{{shown}} مِن {{total}} مَدخَلًا"
+  },
+  "flows": {
+    "label": "الوَسيط",
+    "manuscript": "المَخطوطُ والإضاءة",
+    "ceramic": "السَّيراميك",
+    "textile": "النَّسيجُ والسَّجّاد",
+    "calligraphy": "الخَطّ",
+    "metalwork": "صِناعةُ المَعدِن",
+    "jewelry": "الجَواهِرُ والنَّفائس",
+    "architecture": "العِمارة",
+    "contemporary-mixed": "المُعاصِر (وَسائطُ مُختَلِطة)",
+    "indexTitle": "تَصنيفُ الوَسائط",
+    "indexSubtitle": "تَنتَشِرُ آثارُ البِيِنالةِ عَبرَ ثَمانيةِ وَسائطَ كُبرى — من المَخطوطِ إلى السَّيراميكِ إلى الوَسائطِ المُختَلِطةِ المُعاصِرة. في ما يَلي: تَعريفُ كُلِّ وَسيطٍ وَالآثارُ التي يَجمَعُها.",
+    "indexBack": "جَميعُ الوَسائط",
+    "objectCount_one": "أَثَرٌ واحِد",
+    "objectCount_other": "{{count}} آثار",
+    "empty": "لا مَداخِلَ بَعدُ",
+    "emptyNote": "الآثارُ المُنتَمِيةُ إلى هذا الوَسيطِ لم تَدخُلِ المَجموعةَ بَعد. مَراحِلُ التَّحريرِ القادِمةُ سَتَملَأُ هذه الصَّفحة.",
+    "colophon": "تُولَّدُ هذه الصَّفحةُ مِن مَلَفّاتِ MDX في /content/flows/؛ المُحتَوى الكامِلُ وَالمَصادِرُ في وَثيقةِ كُلِّ وَسيط."
+  },
+  "about": {
+    "title": "عَن المَشروع",
+    "subtitle": "أُطروحةُ المَشروعِ وَمَنهَجُه وَوَضعُه الرَّاهِن — صَفحةُ خاتِمةٍ واحِدة.",
+    "thesisHead": "المَشروع",
+    "methodHead": "المَنهَجُ التَّحريريّ",
+    "stateHead": "أَينَ يَقِفُ المَشروعُ الآن",
+    "sourcesHead": "مِعيارُ المَصادِر",
+    "closingHead": "مُلاحَظةٌ خِتاميّة",
+    "footerNote": "مَهجَرُ الفُنون · نَموذَجٌ عِلميٌّ لِبِيِنالةِ الفُنونِ الإسلامِيّةِ بالدِّرعِيّة · 2026"
+  },
+  "footer": {
+    "about": "عَن المَشروع",
+    "sourceCode": "الشِّفرةُ المَصدَريّة",
+    "edition": "الإصدار",
+    "colophonMark": "·"
+  },
+  "share": {
+    "share": "شارِك هذه الصَّفحة",
+    "copied": "نُسِخَ الرَّابِط",
+    "shared": "تَمَّت المُشارَكة"
+  },
+  "breadcrumb": {
+    "home": "الصَّفحةُ الرَّئيسة",
+    "objects": "الآثار",
+    "artists": "الفَنّانون",
+    "sections": "الأَقسام",
+    "venues": "الأَمكِنة",
+    "flows": "الوَسائط"
+  }
+}

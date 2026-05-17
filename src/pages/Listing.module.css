@@ -1,0 +1,241 @@
+/* =========================================================================
+   Listing pages · shared chrome
+   -------------------------------------------------------------------------
+   Used by ObjectsListPage, ArtistsListPage, and SectionsListPage. The
+   three pages have different per-card content (object: category & tier;
+   artist: lifespan & historical/contemporary; section: tier & curator)
+   but they share the page header, the count line, and the card grid
+   layout. This module supplies that shared chrome — the per-page TSX
+   files inline only the card content variants.
+
+   Reading the corpus synchronously: each listing component imports
+   `listObjects()` / `listArtists()` / `listSections()` from the
+   registry, which reads from `manifest.generated.ts` — already in the
+   index bundle, no async hop. This matches the Session 3 brief: "sade
+   grid — manifest'ten sync read, lazy yok."
+   ========================================================================= */
+
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-16);
+  color: var(--fg);
+}
+
+/* ── HEADER ───────────────────────────────────────────────────── */
+.header {
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kicker {
+  margin: 0 0 var(--space-3);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .kicker {
+  font-family: var(--arabic-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-3xl);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+[lang='ar'] .title {
+  font-family: var(--arabic);
+  font-size: var(--fs-3xl);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.subtitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--fs-base);
+  color: var(--fg-muted);
+  line-height: 1.55;
+}
+
+[lang='ar'] .subtitle {
+  font-family: var(--arabic);
+  font-style: normal;
+  font-size: var(--fs-md);
+  line-height: 1.85;
+}
+
+.count {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+[lang='ar'] .count {
+  font-family: var(--arabic-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+/* ── GRID ─────────────────────────────────────────────────────── */
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: var(--space-5);
+}
+
+.cell {
+  /* Tile container — Link wrapper sits inside. */
+}
+
+.cellLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cellLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.card {
+  position: relative;
+  padding: var(--space-5) var(--space-6);
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  height: 100%;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cellLink:hover .card,
+.cellLink:focus-visible .card {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--bg-deep) 70%, var(--bg-edge));
+}
+
+.cardKicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  line-height: 1.4;
+}
+
+[lang='ar'] .cardKicker {
+  font-family: var(--arabic-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+.cardKickerTier {
+  color: var(--gold);
+}
+
+.cardKickerDot {
+  opacity: 0.6;
+}
+
+.cardTitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  color: var(--fg);
+}
+
+[lang='ar'] .cardTitle {
+  font-family: var(--arabic);
+  font-size: var(--fs-xl);
+  line-height: 1.55;
+}
+
+.cardTitleAlt {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--fg-faint);
+  line-height: 1.4;
+}
+
+.cardTitleAlt[lang='en'] {
+  font-family: var(--serif);
+  font-style: italic;
+}
+.cardTitleAlt[lang='ar'] {
+  font-family: var(--arabic);
+  font-style: normal;
+  font-size: var(--fs-md);
+}
+
+.cardDetail {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+[lang='ar'] .cardDetail {
+  font-family: var(--arabic);
+  font-size: var(--fs-base);
+  line-height: 1.8;
+}
+
+.cardDetail + .cardDetail {
+  margin-top: var(--space-2);
+}
+
+/* For Section cards, the curator string can be quite long; clamp to
+   2 lines to keep the grid tidy. */
+.cardDetailClamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .page {
+    padding: var(--space-8) var(--space-4) var(--space-12);
+  }
+  .title {
+    font-size: var(--fs-2xl);
+  }
+  [lang='ar'] .title {
+    font-size: var(--fs-2xl);
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
